@@ -33,20 +33,27 @@ window.addEventListener('load', function () {
     camera.lookAt(0, 0, 0);
 
     /* ── Cloud builder ── */
-    var colPurple = new THREE.Color(0x7042f8);
-    var colCyan   = new THREE.Color(0x2CBCE9);
-    var colViolet = new THREE.Color(0xa855f7);
-    var colWhite  = new THREE.Color(0xffffff);
+    var colCoreWhite = new THREE.Color(0xffffff);
+    var colCoreCyan  = new THREE.Color(0x7dd3fc);
+    var colMidPurple = new THREE.Color(0xa78bfa);
+    var colEdgeIndigo = new THREE.Color(0x312e81);
 
     function buildCloud(count, radius, scatter) {
       var pos  = new Float32Array(count * 3);
       var orig = new Float32Array(count * 3);
       var col  = new Float32Array(count * 3);
 
-      for (var i = 0; i < count; i++) {
+      for (var i = 0; i < count; ) {
         var theta = Math.random() * Math.PI * 2;
         var phi   = Math.acos(2 * Math.random() - 1);
-        var r     = radius * (0.3 + Math.pow(Math.random(), 0.6) * 0.7);
+        var radial = Math.pow(Math.random(), 1.35);
+
+        // Taper density near edges while keeping center-burst concentration.
+        if (radial > 0.62) {
+          var edgeProb = (radial - 0.62) / 0.38;
+          if (Math.random() < edgeProb * 0.78) continue;
+        }
+        var r = radius * (0.12 + radial * 0.88);
 
         var x = r * Math.sin(phi) * Math.cos(theta) + (Math.random() - 0.5) * scatter;
         var y = r * Math.sin(phi) * Math.sin(theta) + (Math.random() - 0.5) * scatter;
@@ -55,30 +62,45 @@ window.addEventListener('load', function () {
         pos[i*3]=x;  pos[i*3+1]=y;  pos[i*3+2]=z;
         orig[i*3]=x; orig[i*3+1]=y; orig[i*3+2]=z;
 
-        var rnd = Math.random();
-        var c   = rnd < 0.08 ? colWhite
-                : rnd < 0.5  ? colPurple
-                : rnd < 0.82 ? colCyan
-                :               colViolet;
+        var dNorm = Math.min(1, Math.sqrt(x*x + y*y + z*z) / (radius + scatter * 0.55));
+        var c;
+        if (dNorm < 0.24) {
+          c = colCoreWhite.clone().lerp(colCoreCyan, dNorm / 0.24);
+        } else if (dNorm < 0.64) {
+          c = colCoreCyan.clone().lerp(colMidPurple, (dNorm - 0.24) / 0.40);
+        } else {
+          c = colMidPurple.clone().lerp(colEdgeIndigo, (dNorm - 0.64) / 0.36);
+        }
         col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
+        i++;
       }
       return { pos: pos, orig: orig, col: col };
     }
 
-    /* ── Circle texture sprite for simple round particles ── */
+    /* ── Angular spark sprite (4-point star / thin diamond) ── */
     var spriteCanvas = document.createElement('canvas');
     spriteCanvas.width = 64;
     spriteCanvas.height = 64;
     var spriteCtx = spriteCanvas.getContext('2d');
-    var spriteGrad = spriteCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    var spriteGrad = spriteCtx.createRadialGradient(32, 32, 2, 32, 32, 28);
     spriteGrad.addColorStop(0.0, 'rgba(255,255,255,1.0)');
-    spriteGrad.addColorStop(0.55, 'rgba(255,255,255,0.8)');
+    spriteGrad.addColorStop(0.55, 'rgba(255,255,255,0.75)');
     spriteGrad.addColorStop(1.0, 'rgba(255,255,255,0.0)');
     spriteCtx.fillStyle = spriteGrad;
     spriteCtx.beginPath();
-    spriteCtx.arc(32, 32, 32, 0, Math.PI * 2);
+    spriteCtx.moveTo(32, 8);
+    spriteCtx.lineTo(37, 27);
+    spriteCtx.lineTo(56, 32);
+    spriteCtx.lineTo(37, 37);
+    spriteCtx.lineTo(32, 56);
+    spriteCtx.lineTo(27, 37);
+    spriteCtx.lineTo(8, 32);
+    spriteCtx.lineTo(27, 27);
+    spriteCtx.closePath();
     spriteCtx.fill();
     var circleTexture = new THREE.CanvasTexture(spriteCanvas);
+    circleTexture.minFilter = THREE.LinearFilter;
+    circleTexture.magFilter = THREE.LinearFilter;
     circleTexture.needsUpdate = true;
 
     function makeCircleMat(baseSize, opacity) {
@@ -102,13 +124,13 @@ window.addEventListener('load', function () {
     var mainGeo = new THREE.BufferGeometry();
     mainGeo.setAttribute('position', new THREE.BufferAttribute(main.pos, 3));
     mainGeo.setAttribute('color',    new THREE.BufferAttribute(main.col, 3));
-    var mainBaseSize = 0.06;
-    var outerBaseSize = 0.025;
-    var coreBaseSize = 0.085;
+    var mainBaseSize = 0.12;
+    var outerBaseSize = 0.08;
+    var coreBaseSize = 0.16;
 
-    var mainBaseOpacity = 0.42;
-    var outerBaseOpacity = 0.24;
-    var coreBaseOpacity = 0.52;
+    var mainBaseOpacity = 0.55;
+    var outerBaseOpacity = 0.30;
+    var coreBaseOpacity = 0.62;
 
     var mainMat = makeCircleMat(mainBaseSize, mainBaseOpacity);
     var mainCloud = new THREE.Points(mainGeo, mainMat);
@@ -274,13 +296,16 @@ window.addEventListener('load', function () {
       var vh = Math.max(1, window.innerHeight);
       var heroFadeT = Math.min(1, Math.max(0, (window.scrollY - vh * 0.35) / (vh * 0.55)));
       var opacityScale = Math.max(0.04, 1 - heroFadeT * 0.96);
+      var twinkleMain = 0.9 + 0.1 * Math.sin(t * 0.9);
+      var twinkleOuter = 0.88 + 0.12 * Math.sin(t * 0.8 + 1.4);
+      var twinkleCore = 0.92 + 0.08 * Math.sin(t * 1.05 + 0.8);
       canvas.style.opacity = String(Math.max(0.08, 0.72 * (1 - heroFadeT * 0.96)));
       mainMat.size = mainBaseSize * sizeScale;
       outerMat.size = outerBaseSize * sizeScale;
       coreMat.size = coreBaseSize * sizeScale;
-      mainMat.opacity = mainBaseOpacity * opacityScale;
-      outerMat.opacity = outerBaseOpacity * opacityScale;
-      coreMat.opacity = coreBaseOpacity * opacityScale;
+      mainMat.opacity = mainBaseOpacity * opacityScale * twinkleMain;
+      outerMat.opacity = outerBaseOpacity * opacityScale * twinkleOuter;
+      coreMat.opacity = coreBaseOpacity * opacityScale * twinkleCore;
 
       /* Smooth camera: scroll path + mouse parallax */
       var tx = camTarget.pos[0] + (mouseRaw.x - 0.5) * 4.0;
