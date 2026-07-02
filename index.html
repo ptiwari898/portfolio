@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawan Tiwari &mdash; Web Developer &amp; CS Educator</title>
+    <meta name="description" content="Portfolio of Pawan Tiwari - Web Developer & Educator specializing in React, JavaScript, and Computer Science Instruction">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+    <link rel="stylesheet" href="css/portfolio-style.css">
+</head>
+<body>
+    <!-- Starfield Canvas -->
+    <canvas id="stars-canvas"></canvas>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#home" class="nav-logo">
+                <span class="logo-badge">PT</span>
+                <span class="nav-name">Pawan Tiwari</span>
+            </a>
+            <div class="nav-pill">
+                <a href="#about"      class="nav-link">About me</a>
+                <a href="#skills"     class="nav-link">Skills</a>
+                <a href="#projects"   class="nav-link">Projects</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#contact"    class="nav-link">Contact</a>
+            </div>
+            <div class="nav-socials">
+                <a href="https://github.com/ptiwari898" target="_blank" class="nav-social-icon" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="https://linkedin.com/in/pawantiwari-" target="_blank" class="nav-social-icon" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about"      class="mob-link">About me</a>
+            <a href="#skills"     class="mob-link">Skills</a>
+            <a href="#projects"   class="mob-link">Projects</a>
+            <a href="#experience" class="mob-link">Experience</a>
+            <a href="#contact"    class="mob-link">Contact</a>
+            <div class="mob-socials">
+                <a href="https://github.com/ptiwari898" target="_blank" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="https://linkedin.com/in/pawantiwari-" target="_blank" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero-section">
+        <div class="hero-nebula hero-nebula-left"></div>
+        <div class="hero-nebula hero-nebula-right"></div>
+        <div class="hero-inner">
+            <!-- Left content -->
+            <div class="hero-left anim-left" id="heroLeft">
+                <div class="hero-badge">
+                    <span class="badge-sparkle">&#10022;</span>
+                    Web Developer &amp; CS Educator Portfolio
+                </div>
+                <h1 class="hero-heading">
+                    Empowering<br>
+                    <span class="grad-text">the&nbsp;next</span><br>
+                    generation&nbsp;of&nbsp;devs.
+                </h1>
+                <p class="hero-desc">
+                    I'm a Full Stack Web Developer and CS Educator with expertise in React,
+                    JavaScript, and academic instruction. Explore my projects and skills below.
+                </p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn-primary-space">View My Work &#8594;</a>
+                    <a href="docs/Pawan_Tiwari_Resume_Classic.pdf" target="_blank" class="btn-outline-space">Download Resume</a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://github.com/ptiwari898" target="_blank" class="h-social" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/in/pawantiwari-" target="_blank" class="h-social" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    <a href="mailto:ptiwari898@gmail.com" class="h-social" aria-label="Email">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <!-- Right: Interactive particle cloud hint -->
+            <div class="hero-right" id="heroRight">
+                <div class="hero-3d-hint">
+                    <span class="hint-dot"></span>
+                    Move your mouse to interact with the particle cloud
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="sp-section">
+        <div class="sp-glow sp-glow-left"></div>
+        <div class="container">
+            <div class="sec-tag">About me</div>
+            <h2 class="sec-title">Who I Am</h2>
+            <div class="about-grid">
+                <div class="about-left anim-left">
+                    <p class="about-intro">I'm an experienced Web Developer and Computer Science Educator based in Bhopal, Madhya Pradesh.</p>
+                    <p class="about-body">With a Master's degree in Computer Science Engineering (M.Tech) and years of professional experience, I bridge the gap between academic theory and practical industry application. My expertise spans front-end development from crafting responsive interfaces to guiding aspiring developers.</p>
+                    <br>
+                    <p class="about-body">Currently serving as an Assistant Professor, I combine technical skills in React, Node.js, and Python with a passion for teaching.</p>
+                    <div class="stats-row">
+                        <div class="stat-card"><div class="stat-n" data-target="5">0+</div><div class="stat-l">Years Coding</div></div>
+                        <div class="stat-card"><div class="stat-n" data-target="1200">0+</div><div class="stat-l">Students Guided</div></div>
+                        <div class="stat-card"><div class="stat-n" data-type="text">M.Tech</div><div class="stat-l">Post Graduate</div></div>
+                    </div>
+                </div>
+                <div class="about-right anim-right">
+                    <div class="avatar-wrap">
+                        <div class="avatar-pulse"></div>
+                        <svg viewBox="0 0 200 200" width="260" height="260">
+                            <defs>
+                                <linearGradient id="avBorder" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7042f8"/><stop offset="100%" stop-color="#2CBCE9"/></linearGradient>
+                                <linearGradient id="avText" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#67e8f9"/></linearGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="92" stroke="url(#avBorder)" stroke-width="3" fill="rgba(112,66,248,0.1)"/>
+                            <circle cx="100" cy="100" r="75" fill="rgba(112,66,248,0.07)"/>
+                            <text x="100" y="118" text-anchor="middle" font-family="Outfit,sans-serif" font-size="54" font-weight="800" fill="url(#avText)">PT</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="sp-section">
+        <div class="sp-glow sp-glow-right"></div>
+        <div class="container">
+            <div class="sec-tag">My Expertise</div>
+            <h2 class="sec-title">Skills &amp; Technologies</h2>
+            <div class="skill-group anim-up">
+                <h3 class="skill-group-title">Frontend</h3>
+                <div class="skill-icons">
+                    <div class="skill-chip"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
+                    <div class="skill-chip"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
+                    <div class="skill-chip"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
+                    <div class="skill-chip"><i class="devicon-react-original colored"></i><span>React.js</span></div>
+                    <div class="skill-chip"><i class="devicon-tailwindcss-plain colored"></i><span>Tailwind</span></div>
+                    <div class="skill-chip"><i class="devicon-bootstrap-plain colored"></i><span>Bootstrap</span></div>
+                    <div class="skill-chip"><i class="devicon-redux-original colored"></i><span>Redux</span></div>
+                    <div class="skill-chip"><i class="devicon-typescript-plain colored"></i><span>TypeScript</span></div>
+                </div>
+            </div>
+            <div class="skill-group anim-up">
+                <h3 class="skill-group-title">Backend &amp; Database</h3>
+                <div class="skill-icons">
+                    <div class="skill-chip"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></div>
+                    <div class="skill-chip"><i class="devicon-mysql-plain colored"></i><span>MySQL</span></div>
+                    <div class="skill-chip"><i class="devicon-python-plain colored"></i><span>Python</span></div>
+                    <div class="skill-chip"><i class="devicon-java-plain colored"></i><span>Java</span></div>
+                    <div class="skill-chip"><i class="devicon-mongodb-plain colored"></i><span>MongoDB</span></div>
+                </div>
+            </div>
+            <div class="skill-group anim-up">
+                <h3 class="skill-group-title">Tools &amp; Design</h3>
+                <div class="skill-icons">
+                    <div class="skill-chip"><i class="devicon-linux-plain colored"></i><span>Linux</span></div>
+                    <div class="skill-chip"><i class="devicon-figma-plain colored"></i><span>Figma</span></div>
+                    <div class="skill-chip"><i class="devicon-git-plain colored"></i><span>Git</span></div>
+                    <div class="skill-chip"><i class="devicon-github-original" style="color:#e2e8f0"></i><span>GitHub</span></div>
+                    <div class="skill-chip"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div>
+                    <div class="skill-chip"><i class="devicon-photoshop-plain colored"></i><span>Photoshop</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="sp-section">
+        <div class="sp-glow sp-glow-left"></div>
+        <div class="container">
+            <div class="sec-tag">My Work</div>
+            <h2 class="sec-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="proj-card anim-up">
+                    <div class="proj-header proj-hdr-purple" data-tint="purple">
+                        <canvas class="proj-three"></canvas>
+                        <div class="proj-emoji">&#9889;</div>
+                    </div>
+                    <div class="proj-body">
+                        <h3 class="proj-title">GPT-3 Informational Website</h3>
+                        <p class="proj-desc">Responsive single-page application focused on clean architecture and modern UX. Built with React.js.</p>
+                        <div class="proj-tags"><span>React.js</span><span>JavaScript</span><span>CSS3</span></div>
+                        <a href="https://ptiwari898.github.io/GPT3/" target="_blank" class="proj-link">View Live &#8594;</a>
+                    </div>
+                </div>
+                <div class="proj-card anim-up" style="transition-delay:0.12s">
+                    <div class="proj-header proj-hdr-cyan" data-tint="cyan">
+                        <canvas class="proj-three"></canvas>
+                        <div class="proj-emoji">&#127916;</div>
+                    </div>
+                    <div class="proj-body">
+                        <h3 class="proj-title">Miranda Animation Project</h3>
+                        <p class="proj-desc">Immersive animation-heavy website using GSAP and Locomotive Scroll for smooth, buttery interactions.</p>
+                        <div class="proj-tags"><span>GSAP</span><span>Locomotive</span><span>JavaScript</span></div>
+                        <a href="https://ptiwari898.github.io/miranda.github.io/" target="_blank" class="proj-link">View Live &#8594;</a>
+                    </div>
+                </div>
+                <div class="proj-card anim-up" style="transition-delay:0.24s">
+                    <div class="proj-header proj-hdr-violet" data-tint="violet">
+                        <canvas class="proj-three"></canvas>
+                        <div class="proj-emoji">&#128218;</div>
+                    </div>
+                    <div class="proj-body">
+                        <h3 class="proj-title">Academic Course Platform</h3>
+                        <p class="proj-desc">Platform supporting 1200+ students with labs, assignments, and resource management for university courses.</p>
+                        <div class="proj-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+                        <a href="mailto:ptiwari898@gmail.com" class="proj-link">Contact me &#8594;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience" class="sp-section">
+        <div class="sp-glow sp-glow-right"></div>
+        <div class="container">
+            <div class="sec-tag">Career Path</div>
+            <h2 class="sec-title">Work Experience</h2>
+            <div class="timeline">
+                <div class="tl-item anim-up">
+                    <div class="tl-dot"></div>
+                    <div class="tl-card">
+                        <span class="tl-date">April 2025 &ndash; Present</span>
+                        <h3 class="tl-role">Assistant Professor</h3>
+                        <h4 class="tl-org">Sagar Institute of Research and Technology, Bhopal</h4>
+                        <p class="tl-desc">Managing university exam logistics for 1200+ students, handling DTE reporting, and conducting Linux/Java laboratory sessions.</p>
+                    </div>
+                </div>
+                <div class="tl-item anim-up" style="transition-delay:0.12s">
+                    <div class="tl-dot"></div>
+                    <div class="tl-card">
+                        <span class="tl-date">August 2023 &ndash; March 2025</span>
+                        <h3 class="tl-role">Lab Staff</h3>
+                        <h4 class="tl-org">Sagar Institute of Research and Technology</h4>
+                        <p class="tl-desc">Facilitated practical labs for Linux, Java, Python, and DBMS. Assisted students in debugging and concept understanding.</p>
+                    </div>
+                </div>
+                <div class="tl-item anim-up" style="transition-delay:0.24s">
+                    <div class="tl-dot"></div>
+                    <div class="tl-card">
+                        <span class="tl-date">Oct 2021 &ndash; Dec 2022</span>
+                        <h3 class="tl-role">Freelance Front-End Developer</h3>
+                        <h4 class="tl-org">Remote / Bhopal</h4>
+                        <p class="tl-desc">Developed responsive websites using HTML5, CSS3, JS, and Bootstrap. Created interactive prototypes with Adobe XD.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="sp-section">
+        <div class="sp-glow sp-glow-left"></div>
+        <div class="container">
+            <div class="sec-tag">Get In Touch</div>
+            <h2 class="sec-title">Contact Me</h2>
+            <div class="contact-cards">
+                <div class="contact-card anim-up">
+                    <div class="contact-ico">&#9993;</div>
+                    <h3>Email</h3>
+                    <a href="mailto:ptiwari898@gmail.com">ptiwari898@gmail.com</a>
+                </div>
+                <div class="contact-card anim-up" style="transition-delay:0.1s">
+                    <div class="contact-ico">&#128222;</div>
+                    <h3>Phone</h3>
+                    <a href="tel:08269011218">(+91) 82690-11218</a>
+                </div>
+                <div class="contact-card anim-up" style="transition-delay:0.2s">
+                    <div class="contact-ico">&#128205;</div>
+                    <h3>Location</h3>
+                    <p>Bhopal, Madhya Pradesh</p>
+                </div>
+            </div>
+            <div class="contact-cta">
+                <p>I'm always open to new projects and exciting opportunities.</p>
+                <a href="mailto:ptiwari898@gmail.com" class="btn-primary-space btn-lg">Send Me a Message &#8594;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="sp-footer">
+        <div class="footer-wrap">
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h4>Community</h4>
+                    <a href="https://github.com/ptiwari898" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+                <div class="footer-col">
+                    <h4>Social Media</h4>
+                    <a href="https://linkedin.com/in/pawantiwari-" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        LinkedIn
+                    </a>
+                    <a href="mailto:ptiwari898@gmail.com">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg>
+                        Email
+                    </a>
+                </div>
+                <div class="footer-col">
+                    <h4>About</h4>
+                    <a href="pages/resume-professional.html" target="_blank">Professional Resume</a>
+                    <a href="#about">Learning about me</a>
+                    <a href="mailto:ptiwari898@gmail.com">Contact Me</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; Pawan Tiwari 2026. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/portfolio-script.js"></script>
+</body>
+</html>
