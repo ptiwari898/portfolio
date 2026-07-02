@@ -5,7 +5,7 @@
 ================================================ */
 
 :root {
-  --bg:          #030014;
+  --bg:          #040722;
   --bg-card:     rgba(3, 0, 20, 0.55);
   --purple:      #7042f8;
   --purple-mid:  #9b72f8;
@@ -15,9 +15,9 @@
   --cyan-light:  #67e8f9;
   --border:      rgba(112, 66, 248, 0.38);
   --border-sub:  rgba(255, 255, 255, 0.06);
-  --text:        #ffffff;
-  --text-sec:    #94a3b8;
-  --text-dim:    #475569;
+  --text:        #f8fbff;
+  --text-sec:    #c8d6f0;
+  --text-dim:    #91a4c9;
   --max-w:       1200px;
 }
 
@@ -25,7 +25,7 @@
 html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   font-family: 'Inter', sans-serif;
-  background: var(--bg);
+  background: radial-gradient(circle at 18% 0%, #11224f 0%, #070f2d 35%, #040722 70%, #030014 100%);
   color: var(--text);
   overflow-x: hidden;
   line-height: 1.65;
@@ -36,6 +36,7 @@ body {
   inset: 0;
   width: 100%; height: 100%;
   z-index: 0;
+  opacity: 0.72;
   pointer-events: none;
 }
 
@@ -53,7 +54,7 @@ body {
   top: 0; left: 0; right: 0;
   height: 65px;
   z-index: 1000;
-  background: rgba(3, 0, 20, 0.27);
+  background: rgba(5, 11, 34, 0.56);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 2px 24px rgba(42, 14, 97, 0.5);
@@ -74,7 +75,7 @@ body {
 }
 .nav-name {
   font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1rem;
-  color: #d1d5db; display: none;
+  color: #eef4ff; display: none;
 }
 @media (min-width: 768px) { .nav-name { display: block; } }
 
@@ -85,7 +86,7 @@ body {
 }
 @media (min-width: 768px) { .nav-pill { display: flex; } }
 .nav-pill .nav-link {
-  color: #e2e8f0; text-decoration: none;
+  color: #f1f5ff; text-decoration: none;
   font-size: 0.88rem; font-weight: 500; transition: color 0.2s; white-space: nowrap;
 }
 .nav-pill .nav-link:hover,
@@ -94,10 +95,10 @@ body {
 .nav-socials { display: none; align-items: center; gap: 1rem; }
 @media (min-width: 768px) { .nav-socials { display: flex; } }
 .nav-social-icon {
-  color: #cbd5e1; display: flex; align-items: center;
+  color: #e8f1ff; display: flex; align-items: center;
   transition: color 0.2s, transform 0.2s;
 }
-.nav-social-icon:hover { color: var(--purple-light); transform: scale(1.12); }
+.nav-social-icon:hover { color: #ffffff; transform: scale(1.12); }
 
 .hamburger {
   display: flex; background: none; border: none;
@@ -130,6 +131,14 @@ body {
   position: relative; overflow: hidden;
   padding: 110px 2rem 70px; z-index: 1;
 }
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 10, 28, 0.82) 0%, rgba(6, 12, 32, 0.56) 40%, rgba(7, 15, 40, 0.28) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
 .hero-nebula { position: absolute; border-radius: 50%; pointer-events: none; }
 .hero-nebula-left {
   top: -15%; left: -10%; width: 55vw; height: 55vw;
@@ -147,6 +156,13 @@ body {
 .hero-left {
   flex: 1; max-width: 580px;
   display: flex; flex-direction: column; gap: 1.5rem;
+  background: linear-gradient(135deg, rgba(8, 16, 42, 0.84), rgba(11, 21, 54, 0.62));
+  border: 1px solid rgba(178, 201, 255, 0.16);
+  border-radius: 18px;
+  padding: 1.2rem 1.2rem 1rem;
+  box-shadow: 0 14px 42px rgba(3, 8, 26, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 .hero-right { flex: 0 0 auto; display: flex; justify-content: center; align-items: center; }
 @media (max-width: 900px) {
@@ -175,7 +191,8 @@ body {
 .hero-heading {
   font-family: 'Outfit', sans-serif;
   font-size: clamp(2.6rem, 5.5vw, 4rem);
-  font-weight: 800; line-height: 1.15; color: white;
+  font-weight: 800; line-height: 1.15; color: #f8fbff;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.52);
 }
 .grad-text {
   background: linear-gradient(90deg, #a855f7, #22d3ee);
@@ -184,7 +201,8 @@ body {
   background-clip: text;
 }
 .hero-desc {
-  font-size: 1.05rem; color: var(--text-sec); line-height: 1.8; max-width: 520px;
+  font-size: 1.05rem; color: #d8e3fb; line-height: 1.8; max-width: 520px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
 
 .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; }
@@ -216,7 +234,7 @@ body {
 .h-social {
   width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid var(--border-sub); background: rgba(255,255,255,0.04);
-  display: flex; align-items: center; justify-content: center; color: #94a3b8;
+  display: flex; align-items: center; justify-content: center; color: #d6e3ff;
   transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.2s;
 }
 .h-social:hover {
