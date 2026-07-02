@@ -65,38 +65,35 @@ window.addEventListener('load', function () {
       return { pos: pos, orig: orig, col: col };
     }
 
-    /* ── Square atom shaders ── */
-    var SQUARE_VERT = [
-      'attribute vec3 aColor;',
-      'attribute float size;',
-      'varying vec3 vColor;',
-      'void main() {',
-      '  vColor = aColor;',
-      '  vec4 mvPos = modelViewMatrix * vec4(position, 1.0);',
-      '  gl_PointSize = size * (600.0 / -mvPos.z);',
-      '  gl_Position = projectionMatrix * mvPos;',
-      '}'
-    ].join('\n');
-    var SQUARE_FRAG = [
-      'precision mediump float;',
-      'varying vec3 vColor;',
-      'void main() {',
-      '  gl_FragColor = vec4(vColor, 0.85);',
-      '}'
-    ].join('\n');
+    /* ── Circle sprite: gl_PointCoord discard via onBeforeCompile ── */
+    function makeCircleMat(baseSize, opacity) {
+      var mat = new THREE.PointsMaterial({
+        vertexColors: true, size: baseSize,
+        sizeAttenuation: true, transparent: true,
+        opacity: opacity !== undefined ? opacity : 0.9,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      mat.onBeforeCompile = function(shader) {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          'void main() {',
+          'void main() {\n  float _d=length(gl_PointCoord-vec2(0.5));\n  if(_d>0.5) discard;\n  float _soft=1.0-smoothstep(0.28,0.5,_d);'
+        ).replace(
+          'vec4 diffuseColor = vec4( diffuse, opacity );',
+          'vec4 diffuseColor = vec4( diffuse, opacity * _soft );'
+        );
+      };
+      return mat;
+    }
 
     /* ── Cloud layers ── */
     var MAIN_N = 6000;
     var main   = buildCloud(MAIN_N, 11, 5);
-    var mainSizes = new Float32Array(MAIN_N).fill(0.14);
+    var mainColors = new Float32Array(main.col);
     var mainGeo = new THREE.BufferGeometry();
     mainGeo.setAttribute('position', new THREE.BufferAttribute(main.pos, 3));
-    mainGeo.setAttribute('aColor',   new THREE.BufferAttribute(main.col, 3));
-    mainGeo.setAttribute('size',     new THREE.BufferAttribute(mainSizes, 1));
-    var mainCloud = new THREE.Points(mainGeo, new THREE.ShaderMaterial({
-      vertexShader: SQUARE_VERT, fragmentShader: SQUARE_FRAG,
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
-    }));
+    mainGeo.setAttribute('color',    new THREE.BufferAttribute(mainColors, 3));
+    var mainMat = makeCircleMat(0.09);
+    var mainCloud = new THREE.Points(mainGeo, mainMat);
     scene.add(mainCloud);
 
     var OUTER_N = 3500;
@@ -104,22 +101,16 @@ window.addEventListener('load', function () {
     var outerGeo = new THREE.BufferGeometry();
     outerGeo.setAttribute('position', new THREE.BufferAttribute(outer.pos, 3));
     outerGeo.setAttribute('color',    new THREE.BufferAttribute(outer.col, 3));
-    scene.add(new THREE.Points(outerGeo, new THREE.PointsMaterial({
-      size: 0.065, vertexColors: true, transparent: true, opacity: 0.42,
-      sizeAttenuation: true, blending: THREE.AdditiveBlending, depthWrite: false
-    })));
+    scene.add(new THREE.Points(outerGeo, makeCircleMat(0.04, 0.5)));
 
     var CORE_N = 1800;
     var core    = buildCloud(CORE_N, 5, 2);
-    var coreSizes = new Float32Array(CORE_N).fill(0.22);
+    var coreColors = new Float32Array(core.col);
     var coreGeo = new THREE.BufferGeometry();
     coreGeo.setAttribute('position', new THREE.BufferAttribute(core.pos, 3));
-    coreGeo.setAttribute('aColor',   new THREE.BufferAttribute(core.col, 3));
-    coreGeo.setAttribute('size',     new THREE.BufferAttribute(coreSizes, 1));
-    var coreCloud = new THREE.Points(coreGeo, new THREE.ShaderMaterial({
-      vertexShader: SQUARE_VERT, fragmentShader: SQUARE_FRAG,
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
-    }));
+    coreGeo.setAttribute('color',    new THREE.BufferAttribute(coreColors, 3));
+    var coreMat = makeCircleMat(0.13);
+    var coreCloud = new THREE.Points(coreGeo, coreMat);
     scene.add(coreCloud);
 
     /* Deep-field background dust */
@@ -259,7 +250,8 @@ window.addEventListener('load', function () {
       }
       mainGeo.attributes.position.needsUpdate = true;
 
-      /* ── Hover: grow squares near mouse (main cloud) ── */
+      /* ── Hover: brighten + grow spheres near mouse (main cloud) ── */
+      var peakSize = 0.09;
       for (var j = 0; j < MAIN_N; j++) {
         var j3 = j * 3;
         var hdx = pa[j3]   - localMouse.x;
@@ -267,14 +259,21 @@ window.addEventListener('load', function () {
         var hdSq = hdx*hdx + hdy*hdy;
         if (hdSq < 20.25) {
           var hd = Math.sqrt(hdSq);
-          mainSizes[j] += (0.14 + 0.84 * (1 - hd / 4.5) - mainSizes[j]) * 0.14;
+          var boost = (1 - hd / 4.5) * 2.5;
+          mainColors[j3]   += (Math.min(1, main.col[j3]   * (1 + boost)) - mainColors[j3])   * 0.15;
+          mainColors[j3+1] += (Math.min(1, main.col[j3+1] * (1 + boost)) - mainColors[j3+1]) * 0.15;
+          mainColors[j3+2] += (Math.min(1, main.col[j3+2] * (1 + boost)) - mainColors[j3+2]) * 0.15;
+          if (hd < 2.5) peakSize = Math.max(peakSize, 0.09 + 0.18 * (1 - hd / 2.5));
         } else {
-          mainSizes[j] += (0.14 - mainSizes[j]) * 0.08;
+          mainColors[j3]   += (main.col[j3]   - mainColors[j3])   * 0.06;
+          mainColors[j3+1] += (main.col[j3+1] - mainColors[j3+1]) * 0.06;
+          mainColors[j3+2] += (main.col[j3+2] - mainColors[j3+2]) * 0.06;
         }
       }
-      mainGeo.attributes.size.needsUpdate = true;
+      mainMat.size += (peakSize - mainMat.size) * 0.1;
+      mainGeo.attributes.color.needsUpdate = true;
 
-      /* ── Hover: grow squares near mouse (core cloud) ── */
+      /* ── Hover: brighten core spheres near mouse ── */
       coreCloud.updateMatrixWorld();
       invCoreMat.copy(coreCloud.matrixWorld).invert();
       localMouseCore.copy(mouseWorld).applyMatrix4(invCoreMat);
@@ -286,12 +285,17 @@ window.addEventListener('load', function () {
         var hdSq = hdx*hdx + hdy*hdy;
         if (hdSq < 20.25) {
           var hd = Math.sqrt(hdSq);
-          coreSizes[j] += (0.22 + 0.88 * (1 - hd / 4.5) - coreSizes[j]) * 0.14;
+          var boost = (1 - hd / 4.5) * 3.0;
+          coreColors[j3]   += (Math.min(1, core.col[j3]   * (1 + boost)) - coreColors[j3])   * 0.15;
+          coreColors[j3+1] += (Math.min(1, core.col[j3+1] * (1 + boost)) - coreColors[j3+1]) * 0.15;
+          coreColors[j3+2] += (Math.min(1, core.col[j3+2] * (1 + boost)) - coreColors[j3+2]) * 0.15;
         } else {
-          coreSizes[j] += (0.22 - coreSizes[j]) * 0.08;
+          coreColors[j3]   += (core.col[j3]   - coreColors[j3])   * 0.06;
+          coreColors[j3+1] += (core.col[j3+1] - coreColors[j3+1]) * 0.06;
+          coreColors[j3+2] += (core.col[j3+2] - coreColors[j3+2]) * 0.06;
         }
       }
-      coreGeo.attributes.size.needsUpdate = true;
+      coreGeo.attributes.color.needsUpdate = true;
 
       /* Smooth camera: scroll path + mouse parallax */
       var tx = camTarget.pos[0] + (mouseRaw.x - 0.5) * 4.0;
