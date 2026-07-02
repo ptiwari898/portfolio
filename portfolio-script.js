@@ -369,3 +369,8 @@ const observeElements = () => {
 observeElements();
 
 console.log('🚀 Portfolio loaded successfully!');
+
+// Export for testing
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { debounce };
+}
