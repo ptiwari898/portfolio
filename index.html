@@ -12,8 +12,8 @@
     <link rel="stylesheet" href="css/portfolio-style.css">
 </head>
 <body>
-    <!-- Starfield Canvas -->
-    <canvas id="stars-canvas"></canvas>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <canvas id="stars-canvas" aria-hidden="true"></canvas>
 
     <!-- ===== NAVBAR ===== -->
     <nav class="navbar" id="navbar">
@@ -70,9 +70,12 @@
                 </div>
                 <h1 class="hero-heading">
                     Empowering<br>
-                    <span class="grad-text">the&nbsp;next</span><br>
+                    <span class="grad-text grad-animate">the&nbsp;next</span><br>
                     generation&nbsp;of&nbsp;devs.
                 </h1>
+                <p class="hero-typing">
+                    <span id="typingText"></span><span class="typing-cursor" aria-hidden="true">|</span>
+                </p>
                 <p class="hero-desc">
                     I'm a Full Stack Web Developer and CS Educator with expertise in React,
                     JavaScript, and academic instruction. Explore my projects and skills below.
@@ -93,22 +96,28 @@
                     </a>
                 </div>
             </div>
-            <!-- Right: Interactive particle cloud hint -->
-            <div class="hero-right" id="heroRight">
-                <div class="hero-3d-hint">
-                    <span class="hint-dot"></span>
-                    Move your mouse to interact with the particle cloud
+            <div class="hero-right anim-right" id="heroRight">
+                <div class="hero-orbit">
+                    <div class="orbit-ring orbit-ring-1"></div>
+                    <div class="orbit-ring orbit-ring-2"></div>
+                    <div class="hero-float-card">
+                        <span class="float-icon">&#128187;</span>
+                        <span class="float-label">Full Stack Dev</span>
+                    </div>
                 </div>
             </div>
         </div>
+        <a href="#about" class="scroll-hint anim-up" aria-label="Scroll down">
+            <span class="scroll-hint-dot"></span>
+        </a>
     </section>
 
     <!-- ===== ABOUT ===== -->
     <section id="about" class="sp-section">
         <div class="sp-glow sp-glow-left"></div>
         <div class="container">
-            <div class="sec-tag">About me</div>
-            <h2 class="sec-title">Who I Am</h2>
+            <div class="sec-tag anim-up">About me</div>
+            <h2 class="sec-title anim-up">Who I Am</h2>
             <div class="about-grid">
                 <div class="about-left anim-left">
                     <p class="about-intro">I'm an experienced Web Developer and Computer Science Educator based in Bhopal, Madhya Pradesh.</p>
@@ -126,11 +135,11 @@
                         <div class="avatar-pulse"></div>
                         <svg viewBox="0 0 200 200" width="260" height="260">
                             <defs>
-                                <linearGradient id="avBorder" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7042f8"/><stop offset="100%" stop-color="#2CBCE9"/></linearGradient>
-                                <linearGradient id="avText" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#67e8f9"/></linearGradient>
+                                <linearGradient id="avBorder" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e7ba18"/><stop offset="100%" stop-color="#f0d675"/></linearGradient>
+                                <linearGradient id="avText" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ecc846"/><stop offset="100%" stop-color="#faf1d1"/></linearGradient>
                             </defs>
-                            <circle cx="100" cy="100" r="92" stroke="url(#avBorder)" stroke-width="3" fill="rgba(112,66,248,0.1)"/>
-                            <circle cx="100" cy="100" r="75" fill="rgba(112,66,248,0.07)"/>
+                            <circle cx="100" cy="100" r="92" stroke="url(#avBorder)" stroke-width="3" fill="rgba(231,186,24,0.12)"/>
+                            <circle cx="100" cy="100" r="75" fill="rgba(231,186,24,0.08)"/>
                             <text x="100" y="118" text-anchor="middle" font-family="Outfit,sans-serif" font-size="54" font-weight="800" fill="url(#avText)">PT</text>
                         </svg>
                     </div>
@@ -143,8 +152,8 @@
     <section id="skills" class="sp-section">
         <div class="sp-glow sp-glow-right"></div>
         <div class="container">
-            <div class="sec-tag">My Expertise</div>
-            <h2 class="sec-title">Skills &amp; Technologies</h2>
+            <div class="sec-tag anim-up">My Expertise</div>
+            <h2 class="sec-title anim-up">Skills &amp; Technologies</h2>
             <div class="skill-group anim-up">
                 <h3 class="skill-group-title">Frontend</h3>
                 <div class="skill-icons">
@@ -186,12 +195,11 @@
     <section id="projects" class="sp-section">
         <div class="sp-glow sp-glow-left"></div>
         <div class="container">
-            <div class="sec-tag">My Work</div>
-            <h2 class="sec-title">Featured Projects</h2>
+            <div class="sec-tag anim-up">My Work</div>
+            <h2 class="sec-title anim-up">Featured Projects</h2>
             <div class="projects-grid">
                 <div class="proj-card anim-up">
-                    <div class="proj-header proj-hdr-purple" data-tint="purple">
-                        <canvas class="proj-three"></canvas>
+                    <div class="proj-header proj-hdr-purple">
                         <div class="proj-emoji">&#9889;</div>
                     </div>
                     <div class="proj-body">
@@ -202,8 +210,7 @@
                     </div>
                 </div>
                 <div class="proj-card anim-up" style="transition-delay:0.12s">
-                    <div class="proj-header proj-hdr-cyan" data-tint="cyan">
-                        <canvas class="proj-three"></canvas>
+                    <div class="proj-header proj-hdr-cyan">
                         <div class="proj-emoji">&#127916;</div>
                     </div>
                     <div class="proj-body">
@@ -214,8 +221,7 @@
                     </div>
                 </div>
                 <div class="proj-card anim-up" style="transition-delay:0.24s">
-                    <div class="proj-header proj-hdr-violet" data-tint="violet">
-                        <canvas class="proj-three"></canvas>
+                    <div class="proj-header proj-hdr-violet">
                         <div class="proj-emoji">&#128218;</div>
                     </div>
                     <div class="proj-body">
@@ -233,8 +239,8 @@
     <section id="experience" class="sp-section">
         <div class="sp-glow sp-glow-right"></div>
         <div class="container">
-            <div class="sec-tag">Career Path</div>
-            <h2 class="sec-title">Work Experience</h2>
+            <div class="sec-tag anim-up">Career Path</div>
+            <h2 class="sec-title anim-up">Work Experience</h2>
             <div class="timeline">
                 <div class="tl-item anim-up">
                     <div class="tl-dot"></div>
@@ -271,8 +277,8 @@
     <section id="contact" class="sp-section">
         <div class="sp-glow sp-glow-left"></div>
         <div class="container">
-            <div class="sec-tag">Get In Touch</div>
-            <h2 class="sec-title">Contact Me</h2>
+            <div class="sec-tag anim-up">Get In Touch</div>
+            <h2 class="sec-title anim-up">Contact Me</h2>
             <div class="contact-cards">
                 <div class="contact-card anim-up">
                     <div class="contact-ico">&#9993;</div>
@@ -332,7 +338,8 @@
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&#8593;</button>
+
     <script src="js/portfolio-script.js"></script>
 </body>
 </html>
