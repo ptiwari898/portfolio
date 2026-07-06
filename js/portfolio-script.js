@@ -14,9 +14,33 @@
   var dpr = 1;
 
   var LINK_DIST = 140;
-  var MOUSE_RADIUS = 220;
+  var MOUSE_RADIUS = 220;   // updated from settings below
+  var MOUSE_GROW = 1;       // multiplier for near-cursor star growth
+  var MOUSE_REPEL = 1;      // multiplier for cursor push strength
   var DOT_RGB = '255, 236, 179';
   var LINE_RGB = '255, 214, 80';
+
+  function refreshStarColors() {
+    if (document.body.classList.contains('light-mode')) {
+      DOT_RGB = '185, 149, 19';   // darker dots for light background
+      LINE_RGB = '138, 112, 15';
+    } else {
+      DOT_RGB = '255, 236, 179';  // pale dots for dark background
+      LINE_RGB = '255, 214, 80';
+    }
+  }
+  refreshStarColors();
+  window.addEventListener('themechange', refreshStarColors);
+
+  function refreshMouseSettings() {
+    if (!window.PortfolioSettings) return;
+    var s = window.PortfolioSettings.load();
+    MOUSE_RADIUS = Math.max(0, Number(s.mouseRadius) || 0);
+    MOUSE_GROW = Math.max(0, Number(s.mouseGrow));
+    MOUSE_REPEL = Math.max(0, Number(s.mouseRepel));
+  }
+  refreshMouseSettings();
+  window.addEventListener('settingschange', refreshMouseSettings);
 
   function particleCount() {
     return Math.min(160, Math.max(70, Math.floor((w * h) / 9000)));
@@ -94,8 +118,8 @@
         if (mouse.active) {
           var dm = dist(p.x, p.y, mouse.x, mouse.y);
           if (dm < MOUSE_RADIUS && dm > 1) {
-            p.x += (p.x - mouse.x) / dm * 0.35;
-            p.y += (p.y - mouse.y) / dm * 0.35;
+            p.x += (p.x - mouse.x) / dm * 0.35 * MOUSE_REPEL;
+            p.y += (p.y - mouse.y) / dm * 0.35 * MOUSE_REPEL;
           }
         }
 
@@ -148,7 +172,7 @@
     for (var k = 0; k < particles.length; k++) {
       var dot = particles[k];
       var near = mouse.active && dist(dot.x, dot.y, mouse.x, mouse.y) < MOUSE_RADIUS;
-      drawDot(dot.x, dot.y, near ? dot.r + 1.2 : dot.r, near);
+      drawDot(dot.x, dot.y, near ? dot.r + 1.2 * MOUSE_GROW : dot.r, near);
     }
 
     requestAnimationFrame(tick);
@@ -175,6 +199,31 @@
 window.addEventListener('DOMContentLoaded', function () {
 
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ============================================================
+     THEME TOGGLE (dark / light)
+  ============================================================ */
+  var themeToggle = document.getElementById('themeToggle');
+
+  function applyTheme(theme) {
+    document.body.classList.toggle('light-mode', theme === 'light');
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    }
+    window.dispatchEvent(new Event('themechange'));
+  }
+
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('theme'); } catch (err) {}
+  if (savedTheme) applyTheme(savedTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (err) {}
+    });
+  }
 
   /* ============================================================
      TYPING EFFECT (hero)
@@ -315,6 +364,19 @@ window.addEventListener('DOMContentLoaded', function () {
       });
       card.addEventListener('mouseleave', function () {
         card.style.transform = '';
+      });
+    });
+
+    /* Magnetic buttons — gently pull toward the cursor */
+    document.querySelectorAll('.btn-primary-space, .btn-outline-space').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var mx = e.clientX - r.left - r.width / 2;
+        var my = e.clientY - r.top - r.height / 2;
+        btn.style.transform = 'translate(' + (mx * 0.25) + 'px,' + (my * 0.4) + 'px)';
+      });
+      btn.addEventListener('mouseleave', function () {
+        btn.style.transform = '';
       });
     });
   }

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Admin &mdash; Theme &amp; Effects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/portfolio-style.css">
+    <style>
+        body.admin {
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 3rem 1.25rem 5rem;
+        }
+        .admin-canvas {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        }
+        .admin-wrap {
+            position: relative; z-index: 2;
+            width: 100%; max-width: 680px;
+            display: flex; flex-direction: column; gap: 1.5rem;
+        }
+        .admin-head { text-align: center; }
+        .admin-head h1 {
+            font-family: 'Outfit', sans-serif; font-weight: 800;
+            font-size: clamp(1.8rem, 5vw, 2.4rem);
+            color: var(--text);
+        }
+        .admin-head p { color: var(--text-sec); margin-top: 0.4rem; font-size: 0.95rem; }
+        .admin-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.6rem 1.6rem 1.8rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 14px 42px rgba(0, 0, 0, 0.28);
+        }
+        .admin-card h2 {
+            font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.05rem;
+            color: var(--purple-light); margin-bottom: 1.3rem;
+            padding-left: 0.8rem; border-left: 3px solid var(--purple);
+        }
+        .field { margin-bottom: 1.5rem; }
+        .field:last-child { margin-bottom: 0; }
+        .field-top {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 0.55rem; gap: 1rem;
+        }
+        .field label { font-weight: 600; font-size: 0.92rem; color: var(--text); }
+        .field .val {
+            font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem;
+            color: var(--purple-light);
+            background: rgba(231, 186, 24, 0.12);
+            border: 1px solid var(--border-sub);
+            border-radius: 8px; padding: 2px 10px; min-width: 54px; text-align: center;
+        }
+        .field .hint { font-size: 0.78rem; color: var(--text-dim); margin-top: 0.4rem; }
+
+        input[type="range"] {
+            -webkit-appearance: none; appearance: none;
+            width: 100%; height: 6px; border-radius: 6px;
+            background: linear-gradient(90deg, var(--saffron-500), var(--saffron-300));
+            outline: none; cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 20px; height: 20px; border-radius: 50%;
+            background: var(--text); border: 3px solid var(--saffron-500);
+            cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px; height: 20px; border-radius: 50%;
+            background: var(--text); border: 3px solid var(--saffron-500);
+            cursor: pointer;
+        }
+
+        .color-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        input[type="color"] {
+            -webkit-appearance: none; appearance: none;
+            width: 58px; height: 44px; border: 1px solid var(--border);
+            border-radius: 10px; background: none; cursor: pointer; padding: 4px;
+        }
+        input[type="color"]::-webkit-color-swatch { border: none; border-radius: 6px; }
+        input[type="color"]::-moz-color-swatch { border: none; border-radius: 6px; }
+        .swatches { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+        .swatch {
+            width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.25); transition: transform 0.15s, border-color 0.15s;
+        }
+        .swatch:hover { transform: scale(1.12); border-color: var(--text); }
+
+        .toggle-row { display: flex; align-items: center; justify-content: space-between; }
+        .switch { position: relative; width: 52px; height: 28px; flex-shrink: 0; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider-ui {
+            position: absolute; inset: 0; cursor: pointer;
+            background: rgba(140,140,140,0.4); border-radius: 999px; transition: background 0.25s;
+        }
+        .slider-ui::before {
+            content: ''; position: absolute; height: 22px; width: 22px; left: 3px; top: 3px;
+            background: #fff; border-radius: 50%; transition: transform 0.25s;
+        }
+        .switch input:checked + .slider-ui { background: var(--saffron-500); }
+        .switch input:checked + .slider-ui::before { transform: translateX(24px); }
+
+        .admin-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .admin-actions .btn-primary-space,
+        .admin-actions .btn-outline-space { flex: 1; justify-content: center; }
+        .save-note {
+            text-align: center; font-size: 0.85rem; color: var(--saffron-400);
+            min-height: 1.2em; transition: opacity 0.3s; opacity: 0;
+        }
+        .save-note.show { opacity: 1; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--text-sec); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--purple-light); }
+    </style>
+</head>
+<body class="admin">
+    <canvas id="stars-canvas" class="admin-canvas" aria-hidden="true"></canvas>
+
+    <div class="admin-wrap">
+        <div class="admin-head">
+            <a href="index.html" class="back-link">&larr; Back to site</a>
+            <h1>Theme &amp; Effects Admin</h1>
+            <p>Live-tune the accent color and the cursor glow. Changes save to this browser and apply across the site.</p>
+        </div>
+
+        <!-- Theme color -->
+        <div class="admin-card">
+            <h2>Theme Color</h2>
+            <div class="field">
+                <div class="field-top">
+                    <label for="accent">Accent color</label>
+                    <span class="val" id="accentVal">#e7ba18</span>
+                </div>
+                <div class="color-row">
+                    <input type="color" id="accent" value="#e7ba18">
+                    <div class="swatches" id="swatches"></div>
+                </div>
+                <p class="hint">Recolors the whole saffron palette &mdash; buttons, links, glows and the star network.</p>
+            </div>
+            <div class="field">
+                <div class="toggle-row">
+                    <label for="lightMode">Light background mode</label>
+                    <span class="switch">
+                        <input type="checkbox" id="lightMode">
+                        <span class="slider-ui"></span>
+                    </span>
+                </div>
+                <p class="hint">Same toggle as the sun/moon button on the main site.</p>
+            </div>
+        </div>
+
+        <!-- Mouse hovering / glow -->
+        <div class="admin-card">
+            <h2>Mouse Hover Glow</h2>
+            <div class="field">
+                <div class="field-top">
+                    <label for="radius">Glow reach (radius)</label>
+                    <span class="val" id="radiusVal">220px</span>
+                </div>
+                <input type="range" id="radius" min="0" max="400" step="10" value="220">
+                <p class="hint">How far from the cursor stars react. 0 disables the hover effect.</p>
+            </div>
+            <div class="field">
+                <div class="field-top">
+                    <label for="grow">Star grow strength</label>
+                    <span class="val" id="growVal">1.0&times;</span>
+                </div>
+                <input type="range" id="grow" min="0" max="3" step="0.1" value="1">
+                <p class="hint">How much stars enlarge when the cursor is near.</p>
+            </div>
+            <div class="field">
+                <div class="field-top">
+                    <label for="repel">Repel strength</label>
+                    <span class="val" id="repelVal">1.0&times;</span>
+                </div>
+                <input type="range" id="repel" min="0" max="3" step="0.1" value="1">
+                <p class="hint">How strongly stars are pushed away from the cursor. 0 = they stay put.</p>
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <button class="btn-outline-space" id="resetBtn" type="button">Reset to defaults</button>
+            <button class="btn-primary-space" id="saveBtn" type="button">Save settings</button>
+        </div>
+        <p class="save-note" id="saveNote">Saved &#10003;</p>
+    </div>
+
+    <script src="js/settings.js"></script>
+    <script src="js/portfolio-script.js"></script>
+    <script>
+    (function () {
+        var S = window.PortfolioSettings;
+        var cur = S.load();
+
+        var accent   = document.getElementById('accent');
+        var accentVal= document.getElementById('accentVal');
+        var lightMode= document.getElementById('lightMode');
+        var radius   = document.getElementById('radius');
+        var radiusVal= document.getElementById('radiusVal');
+        var grow     = document.getElementById('grow');
+        var growVal  = document.getElementById('growVal');
+        var repel    = document.getElementById('repel');
+        var repelVal = document.getElementById('repelVal');
+        var saveNote = document.getElementById('saveNote');
+
+        var PRESETS = ['#e7ba18','#ff6b35','#3a86ff','#2ec4b6','#e63946','#8338ec','#06d6a0','#ff477e'];
+        var sw = document.getElementById('swatches');
+        PRESETS.forEach(function (hex) {
+            var b = document.createElement('div');
+            b.className = 'swatch';
+            b.style.background = hex;
+            b.title = hex;
+            b.addEventListener('click', function () { accent.value = hex; onAccent(); });
+            sw.appendChild(b);
+        });
+
+        /* ---- reflect stored values into the controls ---- */
+        function hydrate() {
+            accent.value = cur.accent;
+            accentVal.textContent = cur.accent;
+            radius.value = cur.mouseRadius;
+            radiusVal.textContent = cur.mouseRadius + 'px';
+            grow.value = cur.mouseGrow;
+            growVal.innerHTML = Number(cur.mouseGrow).toFixed(1) + '&times;';
+            repel.value = cur.mouseRepel;
+            repelVal.innerHTML = Number(cur.mouseRepel).toFixed(1) + '&times;';
+            var light = false;
+            try { light = localStorage.getItem('theme') === 'light'; } catch (e) {}
+            lightMode.checked = light;
+            document.body.classList.toggle('light-mode', light);
+        }
+
+        /* ---- apply live (persist + notify canvas) ---- */
+        function commit() {
+            S.save(cur);
+            S.apply(cur);           // recolors palette + fires settingschange
+        }
+
+        function onAccent() {
+            cur.accent = accent.value;
+            accentVal.textContent = accent.value;
+            commit();
+        }
+        accent.addEventListener('input', onAccent);
+
+        radius.addEventListener('input', function () {
+            cur.mouseRadius = parseInt(radius.value, 10);
+            radiusVal.textContent = cur.mouseRadius + 'px';
+            commit();
+        });
+        grow.addEventListener('input', function () {
+            cur.mouseGrow = parseFloat(grow.value);
+            growVal.innerHTML = cur.mouseGrow.toFixed(1) + '&times;';
+            commit();
+        });
+        repel.addEventListener('input', function () {
+            cur.mouseRepel = parseFloat(repel.value);
+            repelVal.innerHTML = cur.mouseRepel.toFixed(1) + '&times;';
+            commit();
+        });
+
+        lightMode.addEventListener('change', function () {
+            var theme = lightMode.checked ? 'light' : 'dark';
+            document.body.classList.toggle('light-mode', lightMode.checked);
+            try { localStorage.setItem('theme', theme); } catch (e) {}
+            window.dispatchEvent(new Event('themechange'));
+        });
+
+        function flashNote(msg) {
+            saveNote.textContent = msg;
+            saveNote.classList.add('show');
+            setTimeout(function () { saveNote.classList.remove('show'); }, 1600);
+        }
+
+        document.getElementById('saveBtn').addEventListener('click', function () {
+            commit();
+            flashNote('Saved ✓');
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', function () {
+            cur = S.reset();
+            hydrate();
+            flashNote('Reset to defaults');
+        });
+
+        hydrate();
+    }());
+    </script>
+</body>
+</html>

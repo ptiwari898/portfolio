@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pawan Tiwari &mdash; Web Developer &amp; CS Educator</title>
     <meta name="description" content="Portfolio of Pawan Tiwari - Web Developer & Educator specializing in React, JavaScript, and Computer Science Instruction">
+    <meta name="theme-color" content="#201a03">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23e7ba18'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Arial,sans-serif'%20font-size='34'%20font-weight='bold'%20text-anchor='middle'%20fill='%23201a03'%3EPT%3C/text%3E%3C/svg%3E">
+    <!-- Social share (Open Graph / Twitter) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pawan Tiwari — Web Developer &amp; CS Educator">
+    <meta property="og:description" content="Full Stack Web Developer and Computer Science Educator specializing in React, JavaScript, and academic instruction.">
+    <meta property="og:url" content="https://ptiwari898.github.io/portfolio/">
+    <meta property="og:image" content="https://ptiwari898.github.io/portfolio/img/profile.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pawan Tiwari — Web Developer &amp; CS Educator">
+    <meta name="twitter:description" content="Full Stack Web Developer and Computer Science Educator.">
+    <meta name="twitter:image" content="https://ptiwari898.github.io/portfolio/img/profile.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,6 +25,7 @@
 </head>
 <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
     <canvas id="stars-canvas" aria-hidden="true"></canvas>
 
     <!-- ===== NAVBAR ===== -->
@@ -37,6 +50,10 @@
                     <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                 </a>
             </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M21.752 15.002A9.718 9.718 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75zM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0zM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59zM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75zM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591zM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18zM7.758 17.303a.75.75 0 0 0-1.061-1.06l-1.591 1.59a.75.75 0 0 0 1.06 1.061l1.592-1.59zM6 12a.75.75 0 0 1-.75.75H3a.75.75 0 0 1 0-1.5h2.25A.75.75 0 0 1 6 12zM6.697 7.757a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 0 0-1.061 1.06l1.59 1.591z"/></svg>
+            </button>
             <button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
         </div>
         <!-- Mobile Menu -->
@@ -100,7 +117,10 @@
                 <div class="hero-orbit">
                     <div class="orbit-ring orbit-ring-1"></div>
                     <div class="orbit-ring orbit-ring-2"></div>
-                    <div class="hero-float-card">
+                    <div class="hero-photo">
+                        <img src="img/profile.png" alt="Pawan Tiwari" loading="eager">
+                    </div>
+                    <div class="hero-float-card hero-float-badge">
                         <span class="float-icon">&#128187;</span>
                         <span class="float-label">Full Stack Dev</span>
                     </div>
@@ -198,7 +218,7 @@
             <div class="sec-tag anim-up">My Work</div>
             <h2 class="sec-title anim-up">Featured Projects</h2>
             <div class="projects-grid">
-                <div class="proj-card anim-up">
+                <div class="proj-card featured anim-up">
                     <div class="proj-header proj-hdr-purple">
                         <div class="proj-emoji">&#9889;</div>
                     </div>
@@ -340,6 +360,7 @@
 
     <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&#8593;</button>
 
+    <script src="js/settings.js"></script>
     <script src="js/portfolio-script.js"></script>
 </body>
 </html>
